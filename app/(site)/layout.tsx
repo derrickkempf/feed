@@ -4,6 +4,7 @@ import {getSettings} from '@/lib/sanity'
 import {SiteHeader} from '@/components/SiteHeader'
 import {Footer} from '@/components/Footer'
 import {HashRedirect} from '@/components/HashRedirect'
+import {OwnerLayer} from '@/components/owner/OwnerLayer'
 import './globals.css'
 
 // Fallback for the self-hosted Frankie News / HEX Franklin faces (see globals.css)
@@ -28,6 +29,7 @@ export default async function SiteLayout({children}: {children: React.ReactNode}
       <SiteHeader settings={settings} />
       {children}
       <Footer link={settings.footerLink} />
+      <OwnerLayer />
     </div>
   )
 }

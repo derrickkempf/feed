@@ -89,6 +89,24 @@ export const feedImage = defineType({
     }),
     defineField({name: 'caption', type: 'string'}),
     defineField({name: 'tags', type: 'array', of: [{type: 'string'}], options: {layout: 'tags'}}),
+    defineField({name: 'people', title: 'People', type: 'array', of: [{type: 'string'}], options: {layout: 'tags'}}),
+    defineField({
+      name: 'syndication',
+      title: 'Also posted on',
+      description: 'Filled in when you post from the site.',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          name: 'syndicationLink',
+          type: 'object',
+          fields: [
+            defineField({name: 'network', type: 'string'}),
+            defineField({name: 'url', type: 'url'}),
+          ],
+          preview: {select: {title: 'network', subtitle: 'url'}},
+        }),
+      ],
+    }),
     defineField({
       name: 'takenAt',
       title: 'Taken at',

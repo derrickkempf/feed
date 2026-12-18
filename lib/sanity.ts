@@ -19,7 +19,7 @@ const WORK_CARD = `{title, subtitle, "slug": slug.current, "cover": gallery[0].i
 
 const ITEM = `
   _key, _type, layout,
-  _type == "feedImage" => {caption, tags, product, "img": image${IMG}, "project": project->{title, "slug": slug.current}},
+  _type == "feedImage" => {caption, tags, people, "syndication": syndication[]{network, url}, product, "img": image${IMG}, "project": project->{title, "slug": slug.current}},
   _type in ["textBlock", "quoteBlock"] => {text, cite},
   _type == "linkBlock" => {url, label, "imageUrl": image.asset->url},
   _type == "videoBlock" => {url},

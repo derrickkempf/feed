@@ -11,6 +11,8 @@ export type FeedImage = Base & {
   img: Img
   caption?: string
   tags?: string[]
+  people?: string[]
+  syndication?: {network: string; url: string}[] | null
   product?: Product | null
   project?: {title: string; slug: string} | null
 }

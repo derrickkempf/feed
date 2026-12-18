@@ -75,6 +75,24 @@ export function ImageDetail({
             ))}
           </div>
         )}
+        {(item.people || []).length > 0 && (
+          <div className="dl-split-block">
+            <p className="dl-split-label">With</p>
+            <p className="dl-split-cap">{item.people!.join(', ')}</p>
+          </div>
+        )}
+        {(item.syndication || []).length > 0 && (
+          <div className="dl-split-block">
+            <p className="dl-split-label">Also on</p>
+            <div className="dl-split-tags">
+              {[...new Map(item.syndication!.map((s) => [s.network, s])).values()].map((s) => (
+                <a key={s.network} className="dl-split-pagelink" href={s.url} target="_blank" rel="noopener noreferrer">
+                  {s.network} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
         {item.project && (
           <div className="dl-split-block">
             <p className="dl-split-label">Project</p>
